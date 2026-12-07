@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Definições — Display Whitelist (pub.ong)</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+  <div class="dw-options-wrap">
+    <h1>⚙️ Definições da Extensão Display Whitelist</h1>
+    <p class="dw-desc">Configura a ligação ao servidor WordPress (<code>pub.ong</code>) para sugerir websites e auditar
+      posicionamentos no Google Ads.</p>
+
+    <form id="optionsForm">
+      <div class="dw-field">
+        <label for="siteUrl">URL do Site WordPress</label>
+        <input type="url" id="siteUrl" required placeholder="https://pub.ong">
+      </div>
+
+      <div class="dw-field">
+        <label for="apiKey">Chave da API da Extensão (opcional)</label>
+        <input type="text" id="apiKey" placeholder="Deixar vazio se as submissões públicas estiverem ativas">
+      </div>
+
+      <div class="dw-section-divider"></div>
+
+      <h2 class="dw-section-title">🛡️ Critérios de Brand Safety (Personalizáveis)</h2>
+      <p class="dw-desc" style="margin-bottom:12px;">Para além das regras standard do servidor pub.ong, podes definir
+        aqui limites personalizados para classificar websites como seguros:</p>
+
+      <div class="dw-field dw-field-checkbox">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
+          <input type="checkbox" id="customThresholds">
+          <span>Ativar critérios personalizados de Brand Safety</span>
+        </label>
+      </div>
+
+      <div id="thresholdsWrapper" class="dw-thresholds-box hidden">
+        <div class="dw-field">
+          <label for="minSemrushScore">Ranking / Score SEMrush mínimo (0 a 100):</label>
+          <input type="number" id="minSemrushScore" min="0" max="100" step="1" placeholder="Padrão: 10 (ex: 40)">
+          <small class="dw-help">Websites com pontuação igual ou superior serão apresentados com a label <strong>Website
+              com ranking X</strong>.</small>
+        </div>
+
+        <div class="dw-field" style="margin-top:12px;">
+          <label for="minDomainAgeYears">Antiguidade mínima do domínio (em anos):</label>
+          <input type="number" id="minDomainAgeYears" min="0" max="50" step="0.5" placeholder="Padrão: 3.0 (ex: 10)">
+          <small class="dw-help">Se o SEMrush não devolver pontuação, domínios com idade igual ou superior serão
+            apresentados com a label <strong>Domínio com &gt;X anos</strong>.</small>
+        </div>
+
+        <div class="dw-field" style="margin-top:12px;">
+          <label for="minAppReviews">Número mínimo de avaliações nas Apps (Google Play e App Store):</label>
+          <input type="number" id="minAppReviews" min="0" max="1000000" step="10" placeholder="Padrão: 100 (ex: 500)">
+          <small class="dw-help">Aplicações móveis com menos avaliações do que este limite serão sinalizadas para exclusão aconselhada.</small>
+        </div>
+
+        <div class="dw-field" style="margin-top:12px;">
+          <label for="maxAdsToContentRatio">Rácio máx. Ads-to-Content Ratio / MFA (em %):</label>
+          <input type="number" id="maxAdsToContentRatio" min="1" max="100" step="1" placeholder="Padrão: 30 (ex: 30%)">
+          <small class="dw-help">Websites aprovados com densidade de anúncios superior a esta percentagem serão sinalizados a amarelo como <strong>Segura mas possível MFA</strong>.</small>
+        </div>
+      </div>
+
+      <div class="dw-actions">
+        <button type="button" id="btnTest" class="dw-btn-secondary">Testar Ligação</button>
+        <button type="submit" id="btnSave" class="dw-btn-primary">Guardar Definições</button>
+      </div>
+    </form>
+
+    <div id="testResult" class="test-result hidden"></div>
+  </div>
+  <script src="options.js"></script>
+</body>
+
+</html>

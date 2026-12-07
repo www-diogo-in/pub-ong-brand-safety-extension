@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Display Whitelist (pub.ong)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="dw-app">
+    <header class="dw-header">
+      <div class="dw-brand">
+        <img src="../icons/icon32.png" alt="Logo" class="dw-logo">
+        <div>
+          <h1>Display Whitelist</h1>
+          <span class="dw-subtitle">Brand Safety • pub.ong</span>
+        </div>
+      </div>
+      <button id="btnOptions" class="dw-icon-btn" title="Definições da Extensão">⚙️</button>
+    </header>
+
+    <div id="statusBanner" class="status-banner hidden">
+      <span id="bannerText"></span>
+    </div>
+
+    <!-- Secção Google Ads (visível quando em ads.google.com) -->
+    <section id="gadsSection" class="dw-card hidden">
+      <div class="dw-card-title">🛡️ Google Ads — Auditoria Brand Safety</div>
+      <p id="gadsInfoText" class="dw-muted">A detetar tabela de posicionamentos...</p>
+      <div id="gadsCriteriaInfo" class="dw-criteria-info" style="font-size:11px; color:#0369a1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:4px; padding:5px 8px; margin-bottom:10px;"></div>
+      <div class="dw-btn-row">
+        <button id="btnGadsScan" type="button" class="dw-btn-primary">
+          <span id="gadsScanLabel">Verificar Posicionamentos</span>
+        </button>
+        <button id="btnGadsCopy" type="button" class="dw-btn-danger hidden">
+          Copiar Exclusões
+        </button>
+      </div>
+      <div id="gadsSummaryBox" class="dw-summary-box hidden"></div>
+    </section>
+
+    <!-- Secção Sugerir Website (visível em qualquer website) -->
+    <section id="websiteSection" class="dw-card">
+      <div class="dw-site-preview">
+        <div>
+          <div id="detectedSiteName" class="dw-site-name">A detetar website...</div>
+          <div id="detectedDomain" class="dw-site-domain">—</div>
+        </div>
+        <span id="siteBadge" class="dw-badge hidden"></span>
+      </div>
+
+      <form id="suggestForm">
+        <div class="dw-form-group">
+          <label for="siteNameInput">Nome do Website / Órgão *</label>
+          <input type="text" id="siteNameInput" required placeholder="Ex: Público">
+        </div>
+
+        <div class="dw-form-group">
+          <label for="siteDomainInput">Domínio *</label>
+          <input type="text" id="siteDomainInput" required placeholder="Ex: publico.pt">
+        </div>
+
+        <div class="dw-form-group">
+          <label for="countrySelect">País / Região *</label>
+          <select id="countrySelect" required>
+            <option value="Portugal">Portugal</option>
+          </select>
+          <input type="text" id="customCountryInput" class="hidden" placeholder="Escreve o país...">
+        </div>
+
+        <div class="dw-form-group">
+          <label for="categorySelect">Categoria *</label>
+          <select id="categorySelect" required>
+            <option value="Notícias Nacionais">Notícias Nacionais</option>
+          </select>
+          <input type="text" id="customCategoryInput" class="hidden" placeholder="Escreve a nova categoria...">
+        </div>
+
+        <div class="dw-form-group">
+          <label for="notesInput">Notas (opcional)</label>
+          <textarea id="notesInput" rows="2" placeholder="Observações sobre o website..."></textarea>
+        </div>
+
+        <button type="submit" id="btnSubmit" class="dw-btn-primary">
+          <span id="submitLabel">Sugerir Website para Whitelist</span>
+        </button>
+      </form>
+    </section>
+
+    <footer class="dw-footer">
+      <span id="siteStatusText">Site: https://pub.ong</span>
+      <a id="openSiteLink" href="https://pub.ong" target="_blank" rel="noopener noreferrer">Abrir Whitelist ↗</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

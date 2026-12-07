@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Display Whitelist — pub.ong (Brand Safety)",
+    "description": "Nome da extensão"
+  },
+  "appDesc": {
+    "message": "Sugere websites para a Display Whitelist da pub.ong e audita posicionamentos do Google Ads (Brand Safety centralizada).",
+    "description": "Descrição da extensão"
+  }
+}
