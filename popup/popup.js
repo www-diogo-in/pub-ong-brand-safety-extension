@@ -90,11 +90,11 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (currentConfig.customThresholds) {
             const srTxt = currentConfig.minSemrushScore ? `SEMrush ≥ ${currentConfig.minSemrushScore}` : 'SEMrush padrão';
             const ageTxt = currentConfig.minDomainAgeYears ? `Idade ≥ ${currentConfig.minDomainAgeYears} anos` : 'Idade padrão';
-            const appTxt = currentConfig.minAppReviews ? `Apps ≥ ${currentConfig.minAppReviews} rev.` : 'Apps ≥ 100 rev.';
+            const appTxt = currentConfig.minAppReviews ? `Apps ≥ ${currentConfig.minAppReviews} rev.` : 'Apps ≥ 1000 rev.';
             const mfaTxt = currentConfig.maxAdsToContentRatio ? `MFA ≤ ${currentConfig.maxAdsToContentRatio}%` : 'MFA ≤ 30%';
             criteriaEl.textContent = `🎯 Personalizado: ${srTxt} | ${ageTxt} | ${appTxt} | ${mfaTxt}`;
           } else {
-            criteriaEl.textContent = '🎯 Padrão pub.ong: SEMrush ≥ 10 | Idade ≥ 3 anos | Apps ≥ 100 reviews | MFA ≤ 30%';
+            criteriaEl.textContent = '🎯 Padrão pub.ong: SEMrush ≥ 25 | Idade ≥ 10 anos | Apps ≥ 1000 reviews | MFA ≤ 30%';
           }
         }
         resolve(currentConfig);

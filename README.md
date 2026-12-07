@@ -39,7 +39,7 @@ Cada domínio segue esta ordem de avaliação:
 2. **Listas de Ameaças e TLDs de Risco**:
    Domínios presentes em repositórios de phishing/malware ou com extensões de alto risco são sinalizados como **`⛔ Exclusão Aconselhada`**.
 3. **Reputação & Antiguidade**:
-   O servidor avalia o **ranking/score SEMrush** (padrão `≥ 10`) e, caso não exista pontuação, a **antiguidade do domínio** em anos (padrão `≥ 3` anos). Se não cumprir os requisitos mínimos, é marcado como **`⛔ Exclusão Aconselhada`**.
+   O servidor avalia o **ranking/score SEMrush** (padrão `≥ 25`) e, caso não exista pontuação, a **antiguidade do domínio** em anos (padrão `≥ 10` anos). Se não cumprir os requisitos mínimos, é marcado como **`⛔ Exclusão Aconselhada`**.
 4. **Deteção de MFA (*Made for Advertising*) via OpenSincera**:
    Os domínios aprovados nos critérios base têm o seu rácio **Ads-to-Content Ratio (A2CR)** consultado no diretório OpenSincera (limite padrão: `30%`):
    - **Verde (`✅ Website com ranking X` ou `Domínio com >X anos`)**: cumpre requisitos de segurança e possui A2CR dentro do limite saudável.
@@ -49,7 +49,7 @@ Cada domínio segue esta ordem de avaliação:
 
 ### 2. Aplicações Móveis (Google Play & Apple App Store)
 - A extensão distingue automaticamente IDs de pacotes Android (`com.*`) e aplicações iOS (`id123456789`).
-- A segurança é avaliada pelo **número total de classificações/avaliações** na loja oficial (limite padrão: **`100` avaliações**):
+- A segurança é avaliada pelo **número total de classificações/avaliações** na loja oficial (limite padrão: **`1000` avaliações**):
   - **Verde (`✅ App com X reviews`)**: igual ou superior ao limite mínimo configurado.
   - **Vermelho (`⛔ Exclusão Aconselhada`)**: abaixo do limite mínimo de avaliações.
 
