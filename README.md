@@ -70,7 +70,8 @@ Podes abrir as **Definições** (`⚙️`) da extensão para ativar limiares pr�
 - **Ranking / Score SEMrush mínimo** (`0–100`)
 - **Antiguidade mínima do domínio** (em anos)
 - **Número mínimo de avaliações em Apps** (Google Play & App Store)
-- **Rácio máximo de Ads-to-Content / MFA** (`%`)\n- **URL do servidor e API Key opcional** (pré-configurado por defeito para `https://pub.ong`)
+- **Rácio máximo de Ads-to-Content / MFA** (`%`)
+- **URL do servidor e API Key opcional** (pré-configurado por defeito para `https://pub.ong`)
 
 ---
 
