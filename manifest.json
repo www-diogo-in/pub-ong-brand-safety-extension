@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Display Whitelist & Auditor Brand Safe (pub.ong)",
+  "name": "Websites Brand Safe e Auditor de placements em Google Ads",
   "version": "0.9.1",
   "default_locale": "pt_PT",
   "description": "Sugere qualquer website para a Display Whitelist em pub.ong e audita a segurança (Brand Safety) dos posicionamentos no Google Ads.",
@@ -41,7 +41,6 @@
   "permissions": [
     "activeTab",
     "storage",
-    "scripting",
     "contextMenus"
   ],
   "host_permissions": [
