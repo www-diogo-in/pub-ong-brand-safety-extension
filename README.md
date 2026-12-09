@@ -1,4 +1,4 @@
-# Display Whitelist & Auditor Brand Safe (`pub.ong`)
+# Websites Brand Safe e Auditor de placements em Google Ads (`pub.ong`)
 
 Extensão Chrome oficial (Manifest V3) desenvolvida pela **[pub.ong](https://pub.ong)** para auditar a **Brand Safety** de posicionamentos em campanhas do **Google Ads** (Websites, Aplicações Móveis e Canais/Vídeos do YouTube) e permitir a qualquer utilizador contribuir com novos websites seguros para a **Display Whitelist** colaborativa.
 
@@ -70,8 +70,7 @@ Podes abrir as **Definições** (`⚙️`) da extensão para ativar limiares pr�
 - **Ranking / Score SEMrush mínimo** (`0–100`)
 - **Antiguidade mínima do domínio** (em anos)
 - **Número mínimo de avaliações em Apps** (Google Play & App Store)
-- **Rácio máximo de Ads-to-Content / MFA** (`%`)
-- **URL do servidor e API Key opcional** (pré-configurado por defeito para `https://pub.ong`)
+- **Rácio máximo de Ads-to-Content / MFA** (`%`)\n- **URL do servidor e API Key opcional** (pré-configurado por defeito para `https://pub.ong`)
 
 ---
 
@@ -92,15 +91,18 @@ Podes abrir as **Definições** (`⚙️`) da extensão para ativar limiares pr�
 
 ## 🔒 Privacidade e Permissões
 
-- A extensão não recolhe dados pessoais, métricas de custos/conversões nem cookies da conta Google Ads.
-- Apenas envia para a API do servidor `pub.ong` (ou do servidor WordPress configurado nas Definições) os identificadores públicos dos posicionamentos visíveis na tabela de relatório (domínios, IDs de aplicações móveis e URLs/IDs públicos de vídeos ou canais do YouTube).
-- As preferências do utilizador são guardadas localmente em `chrome.storage.sync`.
+- A extensão solicita apenas as permissões mínimas necessárias ao seu funcionamento:
+  - `activeTab`: lê o URL e título do separador ativo apenas quando abres o pop-up ou menu de contexto, para pré-preencher a sugestão de website ou comunicar com o separador do Google Ads.
+  - `storage`: guarda as preferências locais e critérios personalizados do utilizador em `chrome.storage.sync`.
+  - `contextMenus`: adiciona a opção no menu de contexto para sugerir rapidamente um website para a Display Whitelist.
+  - Acesso de host restrito a `*://ads.google.com/*` (para ler os posicionamentos da tabela de relatórios e apresentar as etiquetas Brand Safety) e `https://pub.ong/*` (para consultar a API oficial da `pub.ong` sem bloqueios CORS/CSP).
+- A extensão não recolhe dados pessoais, métricas de custos/conversões nem cookies da conta Google Ads, enviando apenas os identificadores públicos dos posicionamentos visíveis na tabela.
 
 ---
 
 ## 🌍 Overview (English)
 
-**Display Whitelist — pub.ong (Brand Safety)** is an open-source Chrome extension (Manifest V3) created by **[pub.ong](https://pub.ong)** (#Pub — HashPub Association, a Portuguese non-profit promoting transparency and sustainability in digital advertising).
+**Websites Brand Safe e Auditor de placements em Google Ads** (`pub.ong`) is an open-source Chrome extension (Manifest V3) created by **[pub.ong](https://pub.ong)** (#Pub — HashPub Association, a Portuguese non-profit promoting transparency and sustainability in digital advertising).
 
 - **Google Ads Placement Auditor**: Scans the *"Where ads were shown"* report directly in `ads.google.com`, checking Websites against the curated `pub.ong` Display Whitelist, threat lists, SEMrush score, domain age, and OpenSincera *Made for Advertising (MFA)* Ads-to-Content Ratio; Mobile Apps by rating/review count; and YouTube channels & videos by resolving the video owner against the `pub.ong` YouTube Whitelist (including video view counts on non-whitelisted placements).
 - **One-Click Exclusions**: Copies all non-compliant placements in Google Ads-ready format.
